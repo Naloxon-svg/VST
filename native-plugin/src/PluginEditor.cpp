@@ -461,7 +461,7 @@ HybridAnalogDrumMachineEditor::HybridAnalogDrumMachineEditor(
   probabilitySlider_.setTextBoxStyle(juce::Slider::TextBoxRight, false, 42, 20);
   probabilitySlider_.setRange(0.0, 100.0, 1.0);
   probabilitySlider_.setColour(juce::Slider::trackColourId, kPanelEdge);
-  probabilitySlider_.setColour(juce::Slider::thumbColourId, kAmber);
+  probabilitySlider_.setColour(juce::Slider::thumbColourId, kOrange);
   probabilitySlider_.setColour(juce::Slider::textBoxTextColourId, kText);
   probabilitySlider_.setColour(juce::Slider::textBoxBackgroundColourId,
                                kPanelLight);
