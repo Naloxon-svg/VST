@@ -279,8 +279,8 @@ private:
       userSamples_{};
   VoiceStates voiceStates_{};
   MasterParameters master_{};
-  std::array<float, kDelayBufferSize> delayLeft_{};
-  std::array<float, kDelayBufferSize> delayRight_{};
+  std::vector<float> delayLeft_;
+  std::vector<float> delayRight_;
   std::size_t delayWritePosition_ = 0;
   std::size_t delayReadOffset_ = 13440;
   std::size_t delaySamples_ = 13440;

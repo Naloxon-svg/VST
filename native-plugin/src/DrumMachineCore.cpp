@@ -29,7 +29,8 @@ float engineGain(Engine engine) noexcept {
 
 } // namespace
 
-DrumMachineCore::DrumMachineCore() {
+DrumMachineCore::DrumMachineCore()
+    : delayLeft_(kDelayBufferSize, 0.0f), delayRight_(kDelayBufferSize, 0.0f) {
   const auto emptyStep = packStep(Step{});
   for (std::size_t position = 0; position < kPatternCount; ++position)
     arrangement_[position].store(static_cast<std::uint8_t>(position),
@@ -48,8 +49,8 @@ void DrumMachineCore::prepare(double sampleRate) {
 
 void DrumMachineCore::reset() {
   voiceStates_ = {};
-  delayLeft_.fill(0.0f);
-  delayRight_.fill(0.0f);
+  std::fill(delayLeft_.begin(), delayLeft_.end(), 0.0f);
+  std::fill(delayRight_.begin(), delayRight_.end(), 0.0f);
   delayWritePosition_ = 0;
   delayReadOffset_ =
       std::max<std::size_t>(1, static_cast<std::size_t>(sampleRate_ * 0.28));
@@ -62,7 +63,7 @@ void DrumMachineCore::reset() {
   currentStep_.store(0);
   for (auto& row : pendingHits_)
     row = {};
-  lastHostStep_ = -1.0;
+  lastHostStep_ = -1;
   midiClockTicks_ = 0;
   midiTransportStep_ = 0;
   patternCycle_ = 0;
