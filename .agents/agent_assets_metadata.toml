@@ -1,0 +1,72 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "dchJTnsFkiMlrXlzATyR5"
+uri = "file://screenshots/hybrid-analog-drum-machine.png"
+type = "image"
+title = "Nine-Card Drum Voice Editor Screenshot"
+description = "Full plugin window showing nine separate, simultaneously editable drum voice cards. Each card has six rotary controls and seven horizontal sliders, and its sound selector can choose any of the project's 13 instruments."
+logical_id = "74fd30cf-92fb-4cfb-8e4b-516145fd0e78"
+content_hash = "sha256:cae0e189b24a10291536eae06be0e69a7778258bcc839b61d483037b69cfb6a1"
+size = 165397
+mtime_ms = 1796939564787
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cd1a6379-fc4e-44a0-984b-74e3715ff6c2/74fd30cf-92fb-4cfb-8e4b-516145fd0e78/ab5be008-41e1-419c-9c82-442d506afd82"
+storage_version_token = "1796940108559210"
+content_type = "image/png"
+
+[[outputs]]
+id = "65UdO6Q5SKUkjClsJgLCu"
+uri = "file://generated-artifacts/HybridAnalogDrumMachine-Windows-x64-VST3.zip"
+type = "unspecified"
+title = "Updated Windows x64 VST3 Export"
+description = "Rebuilt PE32+ x86-64 VST3 bundle with the nine-card sound editor, installer, module metadata, installation instructions, and SHA256 checksum. Tested with the project's three Windows test suites under Wine."
+logical_id = "0f0daaa0-a747-48cf-b8ab-089563a756d9"
+content_hash = "sha256:53fc0ad1c3a2e98a47bf01c55d808685ae1ce374933a3a63a1abb3ef1b17b8dd"
+size = 3031988
+mtime_ms = 1796940092227
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cd1a6379-fc4e-44a0-984b-74e3715ff6c2/0f0daaa0-a747-48cf-b8ab-089563a756d9/0fa50ce7-9d14-4ca1-bee4-e2794e8181d0"
+storage_version_token = "1796940109269600"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "bSYVeh_cZp-2jJ1_jbyp_"
+uri = "file://generated-artifacts/hybrid-analog-drum-machine-windows-x64.zip"
+type = "unspecified"
+title = "Hybrid Analog Drum Machine — Windows x64 VST3 Release"
+description = "Steinberg-validated Windows x64 VST3 bundle (47/47 checks passed, 3/3 Windows test suites passed) with PowerShell installer, install instructions, and SHA-256 checksum."
+logical_id = "de9c7206-8d20-4b62-8113-5ad5471f8aef"
+content_hash = "sha256:56480ba2aa86a2a28d75ef3c6cac298e71d2e420d99ea0aeae824356da6d4755"
+size = 3017492
+mtime_ms = 1796937580992
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cd1a6379-fc4e-44a0-984b-74e3715ff6c2/de9c7206-8d20-4b62-8113-5ad5471f8aef/50984ea5-2e81-4d24-a813-3c31e3071d14"
+storage_version_token = "1796937626089741"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "PcHg1P8czQdiNKqtgbs6Y"
+uri = "file://generated-artifacts/HybridAnalogDrumMachine-Windows-x64-with-samples.zip"
+type = "unspecified"
+title = "Windows x64 VST3 with sample engines"
+description = "Installable VST3 bundle, 707/808/909 sound engines, full source-pack archives, installer, and license notes."
+logical_id = "76052238-d58a-49f9-b53c-0cdce2aea803"
+content_hash = "sha256:b9e41f2f44676a170d26751273790796c546c91f1225834575ba45e464940639"
+size = 17029855
+mtime_ms = 1796978168088
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cd1a6379-fc4e-44a0-984b-74e3715ff6c2/76052238-d58a-49f9-b53c-0cdce2aea803/575f4260-97fb-4126-88ee-dea70964f465"
+storage_version_token = "1796978411813322"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "IT_5G-JWp_HlRpcPvqFHT"
+uri = "file://generated-artifacts/Factory-Drum-Sample-Packs-707-808-909.zip"
+type = "unspecified"
+title = "Complete 707/808/909 sample source packs"
+description = "All 293 original WAV files in the three source packages, with the original 909 notice preserved and license notes included."
+logical_id = "55b0b1dc-11c7-45cf-a8ed-e2674454855d"
+content_hash = "sha256:a5de5d4d7c2459e5bdbf8b380de10ea76acce35187785c00a2d38111a3b88787"
+size = 12673224
+mtime_ms = 1796978317968
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cd1a6379-fc4e-44a0-984b-74e3715ff6c2/55b0b1dc-11c7-45cf-a8ed-e2674454855d/caa55393-1e4e-4985-bafa-2d97855d01c0"
+storage_version_token = "1796978412654986"
+content_type = "application/octet-stream"

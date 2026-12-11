@@ -1,0 +1,118 @@
+name: Windows VST3
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "native-plugin/**"
+      - ".github/workflows/windows-vst3.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure x64 plugin and tests
+        run: cmake -S native-plugin -B build -A x64 -DHADM_BUILD_TESTS=ON
+      - name: Build VST3
+        run: cmake --build build --config Release --target HybridAnalogDrumMachine_VST3
+      - name: Build test executables
+        run: cmake --build build --config Release --target hadm_core_tests hadm_processor_state_tests hadm_plugin_state_tests
+      - name: Run plugin tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Check out Steinberg VST 3 SDK
+        uses: actions/checkout@v4
+        with:
+          repository: steinbergmedia/vst3sdk
+          ref: 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+          path: vst3sdk
+          submodules: recursive
+      - name: Build Steinberg validator
+        run: |
+          cmake -S vst3sdk -B $env:RUNNER_TEMP/vst3sdk-build -A x64 `
+            -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF `
+            -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF
+          cmake --build $env:RUNNER_TEMP/vst3sdk-build --config Release --target validator
+      - name: Validate VST3 bundle
+        shell: pwsh
+        run: |
+          $bundle = "build/HybridAnalogDrumMachine_artefacts/Release/VST3/Hybrid Analog Drum Machine.vst3"
+          if (-not (Test-Path -LiteralPath $bundle -PathType Container)) {
+            throw "The Windows VST3 bundle was not produced: $bundle"
+          }
+          $validator = Get-ChildItem -Path "$env:RUNNER_TEMP/vst3sdk-build" `
+            -Recurse -File -Filter validator.exe | Select-Object -First 1
+          if ($null -eq $validator) {
+            throw "Steinberg's validator executable was not built."
+          }
+          & $validator.FullName $bundle
+          if ($LASTEXITCODE -ne 0) {
+            throw "Steinberg's VST3 validator failed with exit code $LASTEXITCODE."
+          }
+      - name: Package installable Windows release
+        shell: pwsh
+        run: |
+          $bundle = "build/HybridAnalogDrumMachine_artefacts/Release/VST3/Hybrid Analog Drum Machine.vst3"
+          $package = "$env:RUNNER_TEMP/hadm-windows-x64-release"
+          $zip = "$env:RUNNER_TEMP/hybrid-analog-drum-machine-windows-x64.zip"
+          New-Item -ItemType Directory -Path $package -Force | Out-Null
+          Copy-Item -LiteralPath $bundle -Destination $package -Recurse
+          Copy-Item -LiteralPath "native-plugin/scripts/install-vst3.ps1" -Destination $package
+          $samplePacks = Join-Path $package "sample-packs"
+          New-Item -ItemType Directory -Path $samplePacks -Force | Out-Null
+          Copy-Item -Path "native-plugin/assets/factory-packs/source-archives/*.tgz" `
+            -Destination $samplePacks
+          $sampleLicense = "native-plugin/assets/factory-packs/FACTORY_SAMPLE_LICENSES.txt"
+          Copy-Item -LiteralPath $sampleLicense -Destination $package
+          Get-ChildItem -LiteralPath "$package/Hybrid Analog Drum Machine.vst3" `
+            -Recurse -File |
+            Where-Object { $_.Extension -in @(".pdb", ".lib") } |
+            Remove-Item
+          Copy-Item -LiteralPath $sampleLicense `
+            -Destination "$package/Hybrid Analog Drum Machine.vst3/Contents/Resources/FACTORY_SAMPLE_LICENSES.txt"
+          @"
+          Hybrid Analog Drum Machine VST3 - Windows x64
+
+          This package contains the VST3 bundle, installer, installation
+          instructions, complete sample source packs, and SHA256 checksum.
+          See INSTALL.txt and FACTORY_SAMPLE_LICENSES.txt before use or sharing.
+          The plugin is a prerelease prototype. Review native-plugin/README.md
+          in the source repository for feature scope and licensing information.
+          "@ | Set-Content -LiteralPath "$package/README.txt"
+          @"
+          Hybrid Analog Drum Machine VST3 - Windows x64
+
+          1. Extract this ZIP file.
+          2. Open PowerShell as Administrator in the extracted folder.
+          3. Run:
+             .\install-vst3.ps1 -PluginBundle ".\Hybrid Analog Drum Machine.vst3"
+          4. Rescan VST3 plug-ins in your DAW.
+
+          The installer refuses to overwrite an existing bundle. Back up or
+          remove the existing bundle before installing an update.
+
+          The VST embeds factory sounds. The full original sample packs are
+          included under sample-packs. Read FACTORY_SAMPLE_LICENSES.txt before
+          redistribution; the TR-909 recordings may not be distributed for
+          profit.
+          "@ | Set-Content -LiteralPath "$package/INSTALL.txt"
+          $stagedBundle = Join-Path $package "Hybrid Analog Drum Machine.vst3"
+          $module = Get-ChildItem -LiteralPath $stagedBundle -Recurse -File |
+            Where-Object { $_.Extension -eq ".vst3" } |
+            Select-Object -First 1
+          if ($null -eq $module) {
+            throw "The package does not contain a VST3 module."
+          }
+          $hash = Get-FileHash -LiteralPath $module.FullName -Algorithm SHA256
+          $relativePath = $module.FullName.Substring($package.Length + 1)
+          "$($hash.Hash)  $($relativePath.Replace('\', '/'))" |
+            Set-Content -LiteralPath "$package/SHA256SUMS.txt"
+          Compress-Archive -Path "$package/*" -DestinationPath $zip -Force
+          if (-not (Test-Path -LiteralPath $zip -PathType Leaf)) {
+            throw "The installable release archive was not created."
+          }
+      - name: Upload installable Windows x64 release
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-analog-drum-machine-windows-x64-release
+          path: ${{ runner.temp }}/hybrid-analog-drum-machine-windows-x64.zip

@@ -1,0 +1,37 @@
+Factory drum sample sources
+===========================
+
+The plug-in embeds selected WAV files from three community sample packages.
+These are not official Roland sample dumps.
+
+TR-707
+------
+Source package: @fluid-music/tr-707 0.0.3
+The package README attributes the original recordings to Francois Dion and
+states that the source files have no licensing restrictions. The complete
+source package is included unchanged in sample-packs/tr-707-0.0.3.tgz.
+
+TR-808
+------
+Source package: @fluid-music/tr-808 0.0.2
+The package README attributes the recordings to Michael Fischer and reports
+that the original author's README placed no licensing restrictions on them.
+The complete source package is included unchanged in
+sample-packs/tr-808-0.0.2.tgz.
+
+TR-909
+------
+Source package: @fluid-music/tr-909 0.0.4
+The included TR909SET.TXT identifies the recordings as Rob Roy Recordings /
+Jason Baker, 1995. Its terms permit copying and distribution only without
+profit. The notice also says not to change, add, or delete samples or alter
+that text file. The complete source package is included unchanged in
+sample-packs/tr-909-0.0.4.tgz, including the original TR909SET.TXT.
+
+Important: this build includes the TR-909 sample set, so this package and any
+distribution containing it must not be sold or otherwise distributed for
+profit. The plug-in embeds a small set of unmodified WAV files for immediate
+use. The complete original source sets are provided in sample-packs.
+
+If you need a commercial build, remove the TR-909 samples and replace them
+with material you own or have licensed for commercial redistribution.

@@ -1,0 +1,2 @@
+- [JUCE Linux builds](juce-linux-build.md) — Nix headers may need `CPATH`, and Replit's archive wrapper can reject Release LTO objects.
+- [Zig Windows cross-builds](zig-windows-cross-build.md) — use `llvm-windres` (COFF `.obj`) instead of `llvm-rc`, and set headless Wine env vars for `ctest` and Steinberg's validator.
